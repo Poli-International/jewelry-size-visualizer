@@ -1053,6 +1053,11 @@ const DarkModeManager = {
             : (localStorage.getItem('theme') || 'dark');
         this.setTheme(savedTheme, false);
 
+        // The page around the tool sends the site's theme
+        window.addEventListener('message', (e) => {
+            if (e.data && e.data.type === 'poli-theme') this.setTheme(e.data.light ? 'light' : 'dark', false);
+        });
+
         // Bind toggle button
         const toggleBtn = document.getElementById('dark-mode-toggle');
         if (toggleBtn) {
